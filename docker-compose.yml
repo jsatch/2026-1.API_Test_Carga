@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    ports:
+      - "5002:5002"
+    volumes:
+      - sqlite_data:/data
+    environment:
+      - PORT=5002
+      - DATABASE_URL=file:/data/dev.db
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+
+volumes:
+  sqlite_data:

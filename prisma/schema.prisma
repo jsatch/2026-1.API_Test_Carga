@@ -1,0 +1,60 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum UsuarioEstado {
+  ACTIVO
+  INACTIVO
+}
+
+model Videojuego {
+  id String @id @default(uuid())
+  nombre String
+  fecha DateTime @default(now())
+  estado String
+  categoria_id String?
+  categoria Categoria? @relation(fields: [categoria_id], references: [id])
+  plataformas Plataforma[] @relation(name: "Videojuego_Plataforma")
+}
+
+model Plataforma {
+  id String @id @default(uuid())
+  nombre String
+  videojuegos Videojuego[] @relation(name: "Videojuego_Plataforma")
+}
+
+model Categoria {
+  id String @id @default(uuid())
+  nombre String
+  videojuegos Videojuego[]
+}
+
+model Usuario {
+  id String @id @default(uuid())
+  username String
+  password String
+  estado UsuarioEstado
+  perfil Perfil? 
+}
+
+model Perfil {
+  id String @id @default(uuid())
+  nombre String
+  apellido String
+  usuario_id String @unique
+  usuario Usuario @relation(fields: [usuario_id], references: [id])
+}
+
+
