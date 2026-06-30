@@ -10,8 +10,9 @@ COPY tsconfig.json ./
 COPY prisma.config.ts ./
 COPY src ./src/
 
-RUN npx prisma generate
+RUN DATABASE_URL=file:/tmp/dummy.db npx prisma generate
 RUN npm run build
+RUN cp -r src/generated dist/generated
 
 EXPOSE 5002
 
